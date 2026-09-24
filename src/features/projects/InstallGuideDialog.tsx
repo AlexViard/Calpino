@@ -73,15 +73,15 @@ export function InstallGuideDialog({ onOpenChange, surface, contour, layout, com
   const adhesive = estimateAdhesive(layout.usableAreaMm2 / 1_000_000, trowel.kgPerM2)
 
   return (
-    <Dialog.Root open onOpenChange={(d) => onOpenChange(d.open)} size="lg">
+    <Dialog.Root open onOpenChange={(d) => onOpenChange(d.open)} size="lg" scrollBehavior="inside">
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content bg="bg.surface">
-            <Dialog.Header>
+          <Dialog.Content bg="bg.surface" maxH="min(90vh, 48rem)" display="flex" flexDirection="column" overflow="hidden">
+            <Dialog.Header flexShrink={0}>
               <Dialog.Title>Passer à la réalisation — {surface.name}</Dialog.Title>
             </Dialog.Header>
-            <Dialog.Body>
+            <Dialog.Body overflowY="auto" minH={0}>
               <VStack align="stretch" gap={5}>
                 <Box borderRadius="md" overflow="hidden" bg="bg.subtle" maxH="14rem">
                   <RoomSvg contour={contour} layout={layout} materialColor={surface.material.color} cutLabels={cutFragmentLabels(layout)} />
@@ -211,7 +211,7 @@ export function InstallGuideDialog({ onOpenChange, surface, contour, layout, com
                 </VStack>
               </VStack>
             </Dialog.Body>
-            <Dialog.Footer>
+            <Dialog.Footer flexShrink={0}>
               <Dialog.ActionTrigger asChild>
                 <Button variant="ghost">Fermer</Button>
               </Dialog.ActionTrigger>

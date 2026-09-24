@@ -59,15 +59,15 @@ export function CandidateComparator({ onOpenChange, surface, room, onApply }: Ca
   if (!contour) return null
 
   return (
-    <Dialog.Root open onOpenChange={(d) => onOpenChange(d.open)} size="cover">
+    <Dialog.Root open onOpenChange={(d) => onOpenChange(d.open)} size="cover" scrollBehavior="inside">
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content bg="bg.surface" maxW="70rem">
-            <Dialog.Header>
+          <Dialog.Content bg="bg.surface" maxW="70rem" maxH="min(90vh, 56rem)" display="flex" flexDirection="column" overflow="hidden">
+            <Dialog.Header flexShrink={0}>
               <Dialog.Title>Comparer des calepinages — {surface.name}</Dialog.Title>
             </Dialog.Header>
-            <Dialog.Body>
+            <Dialog.Body overflowY="auto" minH={0}>
               {!apiKey && (
                 <Text fontSize="sm" color="fg.muted" mb={4}>
                   Classement géométrique uniquement (nombre de découpes, chute). Configure une clé API Groq (icône ✨
@@ -138,7 +138,7 @@ export function CandidateComparator({ onOpenChange, surface, room, onApply }: Ca
                 })}
               </SimpleGrid>
             </Dialog.Body>
-            <Dialog.Footer>
+            <Dialog.Footer flexShrink={0}>
               <Dialog.ActionTrigger asChild>
                 <Button variant="ghost">Fermer</Button>
               </Dialog.ActionTrigger>
