@@ -1,0 +1,28 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fiche imprimable (voir PrintableSurfaceSheet) : rendue hors de #root via un portail,
+   masquée à l'écran, seule visible à l'impression. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  #root {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block !important;
+  }
+}
