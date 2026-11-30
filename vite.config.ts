@@ -4,21 +4,27 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Chemin de base de l'app : '/' en local, '/Calpino/' pour la démo GitHub Pages
+// (fourni par BASE_PATH dans le workflow de déploiement).
+const base = process.env.BASE_PATH ?? '/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        id: '/',
+        id: base,
         name: 'Calpino — Calepinage carrelage & parquet',
         short_name: 'Calpino',
         description:
           "Générateur de plan de pose pour carrelage et parquet : quantités, découpes et rendu 3D, directement depuis le chantier.",
         lang: 'fr',
-        start_url: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         background_color: '#FBFAF8',
         theme_color: '#A84F2E',
