@@ -15,8 +15,7 @@
 
 </div>
 
-<!-- GIF de démo : enregistrer l'app en marche et l'ajouter dans docs/demo.gif, puis décommenter la ligne ci-dessous -->
-<!-- <p align="center"><img src="docs/demo.gif" width="800" alt="Calpino en action" /></p> -->
+<p align="center"><img src="docs/demo.gif" width="900" alt="Calpino en action : création d'une pièce, plan de pose en diagonale, vue 3D et comparateur de calepinages" /></p>
 
 ## Le problème
 
